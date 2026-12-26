@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bytestorm - bytebeat synth for the Cardputer ADV</title>
+<meta name="description" content="Free bytebeat synth firmware for the M5Stack Cardputer ADV. Try all 120 formulas in your browser, then install from SD card or flash over USB.">
+<meta name="theme-color" content="#0e0c1c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meteteq.github.io/bytestorm/">
+<meta property="og:title" content="Bytestorm - bytebeat synth for the Cardputer ADV">
+<meta property="og:description" content="Try all 120 formulas in your browser, then install from SD card or flash over USB. Free and open source.">
+<meta property="og:image" content="https://meteteq.github.io/bytestorm/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e0c1c'/%3E%3Cpath d='M2 9h2V5h2v7h2V3h2v8h2V7h2' fill='none' stroke='%2333e4ff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a dark "bench" page. Left = sound lab built around a scaled Cardputer screen; right = flash + live link. Keymap below. */
+:root {
+  --ground: #0e0c1c;
+  --panel: #17142e;
+  --panel-2: #1f1b3d;
+  --line: #2e2856;
+  --ink: #ece9ff;
+  --muted: #9a94c4;
+  --cyan: #33e4ff;
+  --magenta: #ff3fcf;
+  --amber: #ffb52e;
+  --ok: #5dff8f;
+  --bad: #ff5a6e;
+  --screen: #06060e;
+  --f-display: "Chakra Petch", "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--ground); color: var(--ink); }
+body {
+  font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; letter-spacing: .02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+p { margin: 0; }
+a { color: var(--cyan); }
+code, .mono { font-family: var(--f-mono); }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.logo { font-family: var(--f-display); font-size: clamp(34px, 6vw, 56px); line-height: .95; letter-spacing: .04em; color: var(--cyan); text-shadow: 2px 2px 0 var(--magenta); }
+.logo small { display: block; font-size: 14px; letter-spacing: .3em; color: var(--amber); text-shadow: none; margin-top: 6px; }
+.mast p { color: var(--muted); max-width: 52ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: 11.5px; border: 1px solid var(--line); border-radius: 3px; padding: 2px 7px; color: var(--muted); }
+
+.chip.hot { color: var(--ground); background: var(--amber); border-color: var(--amber); font-weight: 600; }
+a.chip { color: var(--cyan); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+/* screen */
+.device { background: #24222c; border-radius: 10px; padding: 14px 14px 10px; border: 1px solid #3a3744; }
+.device canvas { display: block; width: 100%; height: auto; aspect-ratio: 240 / 135; image-rendering: pixelated; background: var(--screen); border-radius: 2px; }
+.device-foot { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: #8d8a99; margin-top: 7px; }
+
+/* banks + program list */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab { font-family: var(--f-display); font-size: 13px; letter-spacing: .08em; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 5px 10px; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--ground); background: var(--cyan); border-color: var(--cyan); }
+.progs { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 5px; }
+.prog { text-align: left; font-family: var(--f-mono); font-size: 12px; background: var(--panel-2); color: var(--ink); border: 1px solid transparent; border-radius: 3px; padding: 6px 8px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prog .n { color: var(--muted); margin-right: 6px; }
+.prog[aria-pressed="true"] { border-color: var(--magenta); box-shadow: inset 3px 0 0 var(--magenta); }
+
+/* editor */
+.editor label, .field label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+textarea { width: 100%; min-height: 76px; resize: vertical; font-family: var(--f-mono); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--screen); border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
+textarea:focus, input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.err { font-family: var(--f-mono); font-size: 12.5px; color: var(--bad); white-space: pre; overflow-x: auto; min-height: 1.5em; }
+.err.ok { color: var(--ok); }
+
+/* knobs */
+.knobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .knobs { grid-template-columns: minmax(0, 1fr); } }
+.knob { background: var(--panel-2); border-radius: 4px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.knob-top { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.knob-top b { font-family: var(--f-display); font-size: 16px; }
+.knob[data-k="0"] b { color: var(--magenta); } .knob[data-k="1"] b { color: var(--cyan); } .knob[data-k="2"] b { color: var(--amber); }
+.knob .rng { color: var(--muted); }
+input[type="range"] { width: 100%; accent-color: var(--cyan); }
+.knob[data-k="0"] input { accent-color: var(--magenta); } .knob[data-k="2"] input { accent-color: var(--amber); }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; min-width: 0; }
+.field .val { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+button.btn { font-family: var(--f-display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; border-radius: 4px; padding: 9px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); }
+button.btn:hover { border-color: var(--muted); }
+button.btn.primary { background: var(--magenta); color: #12001a; border-color: var(--magenta); }
+button.btn.cyan { background: var(--cyan); color: #001318; border-color: var(--cyan); }
+button.btn:disabled { opacity: .45; cursor: not-allowed; }
+select, input[type="text"] { font-family: var(--f-mono); font-size: 13px; background: var(--screen); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; min-width: 0; }
+
+/* flasher */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.step { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; text-align: center; padding: 6px 2px; border-radius: 3px; background: var(--panel-2); color: var(--muted); }
+.step.on { background: var(--amber); color: #1a1000; }
+.step.done { background: var(--ok); color: #00180a; }
+.step.fail { background: var(--bad); color: #1c0005; }
+.bar { height: 10px; background: var(--screen); border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
+.bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--magenta), var(--cyan)); transition: width .15s; }
+pre.log { margin: 0; font-family: var(--f-mono); font-size: 11.5px; line-height: 1.45; background: var(--screen); color: #b9b4dc; border: 1px solid var(--line); border-radius: 4px; padding: 10px; height: 150px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+.note { font-size: 13px; color: var(--muted); }
+.note b { color: var(--ink); font-weight: 600; }
+.warn { font-size: 13px; border: 1px solid var(--amber); color: var(--amber); border-radius: 4px; padding: 8px 10px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; font-size: 12.5px; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; font-family: var(--f-mono); word-break: break-all; }
+
+/* keymap */
+.kbd-scroll { overflow-x: auto; padding-bottom: 4px; }
+.kbd { display: grid; grid-template-columns: repeat(14, minmax(44px, 1fr)); gap: 4px; min-width: 660px; }
+.key { background: var(--panel-2); border-radius: 4px; padding: 5px 4px 6px; min-height: 52px; display: flex; flex-direction: column; gap: 2px; border-bottom: 3px solid var(--line); }
+.key .cap { font-family: var(--f-mono); font-weight: 600; font-size: 13px; }
+.key .fn { font-size: 10.5px; line-height: 1.2; color: var(--muted); }
+.key .held { font-size: 10.5px; line-height: 1.2; color: var(--amber); margin-top: auto; }
+.key.g-prog { border-bottom-color: var(--magenta); } .key.g-abc { border-bottom-color: var(--cyan); }
+.key.g-fx { border-bottom-color: var(--amber); } .key.g-perf { border-bottom-color: var(--ok); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); }
+.legend .heldkey { color: var(--amber); } .legend .heldkey::before { display: none; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.credits { font-size: 13px; color: var(--muted); max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="logo">BYTESTORM<small>ADV · BYTEBEAT ENGINE FOR CARDPUTER</small></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+      <p>A free bytebeat synth for the M5Stack Cardputer ADV. Play the formulas here, write your own, then install it from SD card or over USB.</p>
+      <div class="chips"><span class="chip hot">v2.1</span><span class="chip">Cardputer ADV only</span><span class="chip">ESP32-S3</span><span class="chip">ES8311 codec</span><span class="chip">TCA8418 keys</span><span class="chip">ST7789 240×135</span><span class="chip">128 programs</span><span class="chip" id="fwchip">fw __FW_SIZE__</span><a class="chip" href="https://github.com/Meteteq/bytestorm">Source on GitHub</a></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- SOUND LAB -->
+    <section class="panel" aria-labelledby="lab-h">
+      <div class="panel-head"><h2 id="lab-h">Sound lab</h2><span class="note">Browser preview uses the same maths as the device, bit for bit.</span></div>
+      <div class="device">
+        <canvas id="screen" width="480" height="270" aria-label="Preview of the Cardputer screen"></canvas>
+        <div class="device-foot"><span id="tread">t = 0</span><span>click the screen to change view</span></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="dice" type="button">Dice A B C</button>
+        <button class="btn" id="reset" type="button">t = 0</button>
+        <div class="field" style="flex:1 1 140px"><label for="vol">Volume <span class="val" id="volv">50%</span></label><input type="range" id="vol" min="0" max="100" value="50"></div>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="progs" id="progs"></div>
+      <div class="editor" style="display:flex;flex-direction:column;gap:6px">
+        <label for="expr">Formula · variables t a b c · C operators</label>
+        <textarea id="expr" spellcheck="false" autocomplete="off"></textarea>
+        <div class="err" id="err" aria-live="polite"></div>
+        <div class="note" id="credit"></div>
+      </div>
+      <div class="knobs" id="knobs"></div>
+      <div class="row">
+        <div class="field"><label for="rate">Clock <span class="val" id="ratev"></span></label><input type="range" id="rate" min="0" max="1000"></div>
+        <div class="field" style="flex:0 1 120px"><label for="step">t-step <span class="val" id="stepv">x1</span></label><input type="range" id="step" min="1" max="16" value="1"></div>
+        <div class="field" style="flex:0 1 120px"><label for="bits">Crush <span class="val" id="bitsv">8 bit</span></label><input type="range" id="bits" min="1" max="8" value="8"></div>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <!-- FLASHER -->
+      <section class="panel" aria-labelledby="sd-h">
+        <div class="panel-head"><h2 id="sd-h">Install from SD card</h2><span class="note mono">keeps Launcher</span></div>
+        <p class="note">This route leaves bmorcelli's <b>Launcher</b> and your other apps in place. Copy <b>Bytestorm-ADV.bin</b> to the SD card, then on the Cardputer: power on, press <b>enter</b> on the Launcher screen, choose <b>SD</b>, pick the file and <b>Install</b>. To get back to Launcher later, press <b>ctrl + del</b> in Bytestorm (or power-cycle) and tap a key on the Launcher boot screen.</p>
+        <div class="row">
+          <button class="btn cyan" id="sdsave" type="button">Save Bytestorm-ADV.bin</button>
+          <span class="note mono">__SD_BYTES__ bytes · app image</span>
+        </div>
+        <p class="note" id="sdnote">New to Launcher? <a href="https://github.com/bmorcelli/Launcher">Get it here</a> and put it on the Cardputer first.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="flash-h">
+        <div class="panel-head"><h2 id="flash-h">Flash over USB</h2><span class="note mono">replaces everything</span></div>
+        <div class="warn">USB flashing writes a full image from address 0 and <b>erases Launcher, any installed firmware and saved USR sounds</b>. Use the SD card route above to keep them.</div>
+        <div class="warn" id="serialwarn" hidden></div>
+        <p class="note"><b>Cardputer ADV only.</b> It has not been tried on the original Cardputer. Plug the ADV into this computer with a <b>data</b> USB-C cable, power it on, press <b>Flash</b> and pick the <b>USB JTAG/serial debug unit</b> port. If no port shows up, hold <b>G0</b> while plugging in the cable to force download mode.</p>
+        <div class="steps" id="steps"><div class="step">Connect</div><div class="step">Sync</div><div class="step">Write</div><div class="step">Reboot</div></div>
+        <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+        <div class="row">
+          <button class="btn primary" id="flash" type="button">Flash Bytestorm</button>
+          <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="erase"> Erase the whole chip first (try this if a flash misbehaves)</label>
+        </div>
+        <pre class="log" id="flog">Ready. Firmware image is built in to this page.</pre>
+        <dl class="facts">
+          <dt>Image</dt><dd>bytestorm-adv-merged.bin @ 0x0</dd>
+          <dt>Size</dt><dd>__FW_BYTES__ bytes</dd>
+          <dt>SHA-256</dt><dd>__FW_SHA__</dd>
+        </dl>
+      </section>
+
+      <!-- LIVE LINK -->
+      <section class="panel" aria-labelledby="live-h">
+        <div class="panel-head"><h2 id="live-h">Live link</h2><span class="note mono" id="livestat">not connected</span></div>
+        <p class="note">After flashing, connect again at 115200 baud to send the formula in the lab to the running Cardputer, or store it in one of the eight USR slots.</p>
+        <div class="row">
+          <button class="btn cyan" id="lconnect" type="button">Connect</button>
+          <button class="btn" id="lsend" type="button" disabled>Send sound</button>
+          <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="lsync" checked> Follow knobs</label>
+        </div>
+        <div class="row">
+          <select id="lslot" aria-label="User slot"></select>
+          <input type="text" id="lname" maxlength="12" placeholder="name" aria-label="Slot name" style="flex:1 1 100px">
+          <button class="btn" id="lsave" type="button" disabled>Save to slot</button>
+        </div>
+        <div class="field" style="flex:none"><label for="lvol">Cardputer master volume <span class="val" id="lvolv">60%</span></label><input type="range" id="lvol" min="0" max="100" step="5" value="60"></div>
+        <pre class="log" id="llog" style="height:96px">Waiting.</pre>
+      </section>
+    </div>
+  </div>
+
+  <!-- KEYMAP -->
+  <section class="panel" aria-labelledby="keys-h">
+    <div class="panel-head"><h2 id="keys-h">On the Cardputer</h2><span class="note">Shift = bigger steps · hold to repeat · <code>`</code> shows help on the device</span></div>
+    <div class="legend"><span style="--c:var(--magenta)">programs</span><span style="--c:var(--cyan)">A B C &amp; clock</span><span style="--c:var(--amber)">tone &amp; effects</span><span style="--c:var(--ok)">performance</span><span class="heldkey">Yellow text = hold <b>fn</b> and press the key</span></div>
+    <div class="kbd-scroll"><div class="kbd" id="kbd"></div></div>
+    <p class="note">Edit mode (tab): type a formula, <b>enter</b> applies it, <b>fn + , /</b> moves the cursor, <b>tab</b> cancels. On a factory program the edit stays live until you change program; <b>ctrl + 1–8</b> stores whatever is playing into USR1–8, which survive power-off. Recordings and presets go on the SD card in <code>/bytestorm</code>.</p>
+  </section>
+
+  <p class="credits">Programs GS01–GS16 are the Glitch Storm equations by <a href="https://github.com/spherical-sound-society/glitch-storm">Spherical Sound Society</a> (jc2046), used with his permission and with their original A/B/C knob ranges. Bytestorm exists because of his Glitch Storm MK2. Classics adapt one-liners by viznut, tejeez, stephth, xpansive, miiro and the 2011 bytebeat threads, with A/B/C wired into their constants. The 88 Community programs come from r/bytebeat, the pouet.net bytebeat thread, the dollchan /btb/ board, noisebridge, chipmusic.org and the Arduino forum via the Dollchan bytebeat library; each was checked to play bit-for-bit as originally posted, and its author shows when you load it. Flashing uses esptool-js (Apache-2.0) by Espressif. Every author is listed in <a href="https://github.com/Meteteq/bytestorm/blob/main/CREDITS.md">CREDITS.md</a>; to have a formula taken out, <a href="https://github.com/Meteteq/bytestorm/issues">open an issue</a>. Provided as is: start at low volume.</p>
+</div>
+
+<script>
+/*__BBEXPR__*/
+</script>
+<script>
+(function(){ "use strict";
+/*__ESPTOOL__*/
+})();
+</script>
+<script>/*__MD5__*/</script>
+<script id="programs" type="application/json">/*__PROGRAMS__*/</script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const PROGS = JSON.parse($("programs").textContent);
+  const BANKS = ["GLITCH STORM", "CLASSICS", "COMMUNITY", "USER"];
+
+  // ------------------------------------------------------------ state
+  const st = {
+    prog: 0, bank: 0, abc: [0, 0, 0], lo: [0, 0, 0], hi: [31, 31, 31],
+    rate: 8000, step: 1, bits: 8, wrap: false, fn: null, expr: "", view: 0,
+  };
+
+  // ------------------------------------------------------------ audio engine (mirrors firmware engine.cpp)
+  const HIST = 8192, HMASK = HIST - 1;
+  const hist = new Uint8Array(HIST);
+  let hw = 0;
+  const eng = { t: 0, phase: 0, cur: 128, dcx: 0, dcy: 0 };
+  let ctx = null, node = null, gain = null, playing = false;
+
+  function render(out, outRate) {
+    const inc = st.rate / outRate;
+    const dir = st.step;
+    const mask = (0xFF << (8 - st.bits)) & 0xFF;
+    const f = st.fn;
+    const [a, b, c] = st.abc;
+    for (let i = 0; i < out.length; i++) {
+      eng.phase += inc;
+      while (eng.phase >= 1) {
+        eng.phase -= 1;
+        eng.t = (eng.t + dir) | 0;
+        if (st.wrap && eng.t > 65536) eng.t = -65536;
+        eng.cur = f ? (f(eng.t, a, b, c) & mask) : 128;
+        hist[hw & HMASK] = eng.cur; hw++;
+      }
+      const x = (eng.cur - 128) / 128;
+      const y = x - eng.dcx + 0.995 * eng.dcy;
+      eng.dcx = x; eng.dcy = y;
+      out[i] = y * 0.85;
+    }
+  }
+
+  function startAudio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      gain = ctx.createGain();
+      gain.gain.value = volume();
+      node = ctx.createScriptProcessor(2048, 0, 1);
+      node.onaudioprocess = (e) => {
+        const out = e.outputBuffer.getChannelData(0);
+        if (playing) render(out, ctx.sampleRate); else out.fill(0);
+      };
+      node.connect(gain); gain.connect(ctx.destination);
+    }
+    ctx.resume();
+    playing = true;
+    $("play").textContent = "Stop";
+  }
+  function stopAudio() { playing = false; $("play").textContent = "Play"; }
+  function volume() { const v = +$("vol").value / 100; return v * v * 0.9; }
+
+  // ------------------------------------------------------------ UI: banks, programs, knobs
+  function buildTabs() {
+    const tabs = $("tabs"); tabs.innerHTML = "";
+    BANKS.forEach((b, i) => {
+      const el = document.createElement("button");
+      el.className = "tab"; el.type = "button"; el.setAttribute("role", "tab");
+      el.textContent = b; el.setAttribute("aria-selected", String(i === st.bank));
+      el.onclick = () => { st.bank = i; buildTabs(); buildProgs(); };
+      tabs.appendChild(el);
+    });
+  }
+  function buildProgs() {
+    const box = $("progs"); box.innerHTML = "";
+    PROGS.forEach((p, i) => {
+      if (p.bank !== BANKS[st.bank]) return;
+      const el = document.createElement("button");
+      el.className = "prog"; el.type = "button";
+      el.setAttribute("aria-pressed", String(i === st.prog));
+      el.innerHTML = '<span class="n">' + String(i + 1).padStart(3, "0") + "</span>";
+      el.appendChild(document.createTextNode(p.name));
+      el.title = p.expr;
+      el.onclick = () => loadProg(i);
+      box.appendChild(el);
+    });
+  }
+  function buildKnobs() {
+    const box = $("knobs"); box.innerHTML = "";
+    ["A", "B", "C"].forEach((L, k) => {
+      const d = document.createElement("div");
+      d.className = "knob"; d.dataset.k = k;
+      d.innerHTML = `<div class="knob-top"><b>${L}</b><span id="kv${k}"></span><span class="rng" id="kr${k}"></span></div>` +
+        `<input type="range" id="k${k}" aria-label="${L}">`;
+      box.appendChild(d);
+      d.querySelector("input").addEventListener("input", (e) => { st.abc[k] = +e.target.value; syncKnobs(); liveAbc(); });
+    });
+  }
+  function syncKnobs() {
+    for (let k = 0; k < 3; k++) {
+      const lo = Math.min(st.lo[k], st.hi[k]), hi = Math.max(st.lo[k], st.hi[k]);
+      const inp = $("k" + k);
+      inp.min = lo; inp.max = hi; inp.value = st.abc[k]; inp.disabled = lo === hi;
+      $("kv" + k).textContent = st.abc[k];
+      $("kr" + k).textContent = lo + "–" + hi;
+    }
+  }
+  const RMIN = 100, RMAX = 48000;
+  const rateToSlider = (hz) => Math.round(1000 * Math.log(hz / RMIN) / Math.log(RMAX / RMIN));
+  const sliderToRate = (v) => Math.round(RMIN * Math.pow(RMAX / RMIN, v / 1000));
+  function fmtHz(hz) { return hz >= 1000 ? (hz / 1000).toFixed(hz >= 10000 ? 1 : 2) + " kHz" : hz + " Hz"; }
+  function syncRate() { $("rate").value = rateToSlider(st.rate); $("ratev").textContent = fmtHz(st.rate); }
+
+  function loadProg(i) {
+    const p = PROGS[i];
+    st.prog = i; st.bank = BANKS.indexOf(p.bank);
+    st.lo = p.lo.slice(); st.hi = p.hi.slice(); st.abc = p.def.slice();
+    st.rate = p.rate; st.wrap = !!p.wrap;
+    $("expr").value = p.expr;
+    const cr = $("credit"); cr.textContent = "";
+    if (p.author) {
+      cr.append("By " + p.author + (p.url ? " · " : ""));
+      if (p.url) { const a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = new URL(p.url).hostname.replace(/^www\./, ""); cr.append(a); }
+      cr.append(" · knobs default to the original constants");
+    } else if (p.bank === "GLITCH STORM") cr.textContent = "Glitch Storm equation by Spherical Sound Society, original knob ranges";
+    compileNow();
+    buildTabs(); buildProgs(); syncKnobs(); syncRate();
+    liveSendAll();
+  }
+
+  let compileTimer = 0;
+  function compileNow() {
+    const src = $("expr").value;
+    const r = BBExpr.compile(src);
+    const err = $("err");
+    if (r.error) {
+      const lines = src.split("\n");
+      let pos = r.pos, li = 0;
+      while (li < lines.length - 1 && pos > lines[li].length) { pos -= lines[li].length + 1; li++; }
+      err.className = "err";
+      err.textContent = "✕ " + r.error + " at " + r.pos + "\n  " + (lines[li] || "").slice(Math.max(0, pos - 30), pos + 30) + "\n  " + " ".repeat(Math.min(pos, 30)) + "^";
+      return false;
+    }
+    const flat = src.replace(/\s+/g, " ").trim();
+    if (flat.length > 240) {
+      err.className = "err";
+      err.textContent = "✕ too long for the Cardputer · " + flat.length + "/240 chars";
+      return false;
+    }
+    st.fn = r.fn; st.expr = flat;
+    err.className = "err ok";
+    err.textContent = "✓ compiled · " + st.expr.length + "/240 chars";
+    return true;
+  }
+
+  // ------------------------------------------------------------ screen (mimics the device layout)
+  const scr = $("screen"), g = scr.getContext("2d");
+  const W = 240, H = 135, VY = 31, VH = 70;
+  const COL = { bg: "#06060e", panel: "#121022", grid: "#1c1c34", cyan: "#00e6ff", cyanDim: "#005a6e", mag: "#ff28c8", amber: "#ffb000", white: "#ebebf5", grey: "#7878a0", green: "#50ff78" };
+  const heat = [];
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255; let r, gg, b;
+    if (x < 0.33) { const u = x / 0.33; r = 20 + 110 * u; gg = 8 + 10 * u; b = 40 + 120 * u; }
+    else if (x < 0.66) { const u = (x - 0.33) / 0.33; r = 130 + 125 * u; gg = 18 + 40 * u; b = 160 + 40 * u; }
+    else { const u = (x - 0.66) / 0.34; r = 255 - 120 * u; gg = 58 + 197 * u; b = 200 + 55 * u; }
+    heat.push([r | 0, gg | 0, b | 0]);
+  }
+  const ras = g.createImageData(W * 2, VH * 2);
+  let rasCol = 0, rasPos = 0;
+  const rasBuf = new Uint8Array(W * VH); // column-major
+  function text(s, x, y, c) { g.fillStyle = c; g.fillText(s, x * 2, y * 2); }
+  function stride() { return Math.max(1, Math.min(8, Math.floor(st.rate / 8000))); }
+
+  function updRaster() {
+    const K = 128;
+    if (hw - rasPos > W * K) rasPos = hw - W * K;
+    while (hw - rasPos >= K) {
+      for (let y = 0; y < VH; y++) rasBuf[rasCol * VH + y] = hist[(rasPos + Math.floor(y * K / VH)) & HMASK];
+      rasCol = (rasCol + 1) % W; rasPos += K;
+    }
+  }
+  function draw() {
+    updRaster();
+    g.fillStyle = COL.bg; g.fillRect(0, 0, 480, 270);
+    g.font = "600 15px 'IBM Plex Mono', monospace"; g.textBaseline = "top";
+    const p = PROGS[st.prog];
+    g.fillStyle = COL.panel; g.fillRect(0, 0, 480, 24);
+    g.fillStyle = p.bank === "USER" ? COL.green : (p.bank === "CLASSICS" ? COL.amber : p.bank === "COMMUNITY" ? COL.cyan : COL.mag); g.fillRect(0, 0, 48, 24);
+    text(String(st.prog + 1).padStart(3, "0"), 3, 2.5, COL.bg);
+    text(p.name, 28, 2.5, COL.white);
+    const right = (st.rate >= 1000 ? (st.rate / 1000).toFixed(1) + "k" : st.rate) + " x" + st.step;
+    g.textAlign = "right"; text(right, 212, 2.5, COL.amber); g.textAlign = "left";
+    g.font = "13px 'IBM Plex Mono', monospace";
+    const ex = st.expr || "";
+    text(ex.slice(0, 40), 1, 13.5, COL.cyanDim);
+    if (ex.length > 40) text(ex.slice(40, 79) + (ex.length > 80 ? "~" : ex.slice(79, 80)), 1, 22.5, COL.cyanDim);
+    // visual
+    if (st.view === 0) {
+      const s = stride(), span = W * s;
+      let start = hw - span - 1;
+      for (let back = 0; back < 600; back++) {
+        const i = hw - span - 2 - back;
+        if (hist[i & HMASK] < 128 && hist[(i + 1) & HMASK] >= 128) { start = i + 1; break; }
+      }
+      const mid = VY + VH / 2;
+      g.fillStyle = COL.grid;
+      const ys = [];
+      for (let x = 0; x < W; x++) {
+        const v = hist[(start + x * s) & HMASK];
+        const y = VY + VH - 1 - (v * (VH - 1)) / 255; ys.push(y);
+        g.fillRect(x * 2, Math.min(y, mid) * 2, 2, Math.abs(mid - y) * 2 + 2);
+      }
+      g.strokeStyle = COL.cyan; g.lineWidth = 2; g.beginPath();
+      ys.forEach((y, x) => (x ? g.lineTo(x * 2 + 1, y * 2 + 1) : g.moveTo(1, y * 2 + 1)));
+      g.stroke();
+    } else if (st.view === 1) {
+      const d = ras.data;
+      for (let x = 0; x < W; x++) {
+        const src = (rasCol + x) % W;
+        for (let y = 0; y < VH; y++) {
+          const [r, gg, b] = heat[rasBuf[src * VH + y]];
+          for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+            const o = ((y * 2 + dy) * W * 2 + x * 2 + dx) * 4;
+            d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
+          }
+        }
+      }
+      g.putImageData(ras, 0, VY * 2);
+    } else {
+      const lane = ["#ff2850", "#ff7800", "#ffd200", "#78ff3c", "#00e6a0", "#00c8ff", "#5078ff", "#c83cff"];
+      const s = stride();
+      for (let b = 0; b < 8; b++) { g.fillStyle = COL.grid; g.fillRect(0, (VY + (7 - b) * 8 + 7) * 2, 480, 2); }
+      for (let x = 0; x < W; x++) {
+        const v = hist[(hw - (W - x) * s) & HMASK];
+        for (let b = 0; b < 8; b++) if (v & (1 << b)) { g.fillStyle = lane[b]; g.fillRect(x * 2, (VY + (7 - b) * 8 + 1) * 2, 2, 12); }
+      }
+    }
+    g.font = "600 13px 'IBM Plex Mono', monospace";
+    g.textAlign = "right"; text(["SCOPE", "RASTER", "BITS"][st.view], 238, VY + 1, COL.grey); g.textAlign = "left";
+    // abc panels
+    const cols = [COL.mag, COL.cyan, COL.amber];
+    for (let k = 0; k < 3; k++) {
+      const x = k * 80, y = VY + VH + 1;
+      g.fillStyle = COL.panel; g.fillRect(x * 2, y * 2, 158, 38);
+      const lo = Math.min(st.lo[k], st.hi[k]), hi = Math.max(st.lo[k], st.hi[k]);
+      if (lo === hi) { text("ABC"[k] + "  --", x + 3, y + 2, COL.grey); continue; }
+      text("ABC"[k] + " " + st.abc[k], x + 3, y + 2, cols[k]);
+      g.textAlign = "right"; text(lo + "-" + hi, x + 76, y + 2, COL.grey); g.textAlign = "left";
+      g.fillStyle = COL.grid; g.fillRect((x + 3) * 2, (y + 12) * 2, 146, 8);
+      const fill = Math.max(0, Math.min(73, (st.abc[k] - lo) * 73 / Math.max(1, hi - lo)));
+      g.fillStyle = cols[k]; g.fillRect((x + 3) * 2, (y + 12) * 2, fill * 2, 8);
+    }
+    text(st.bits < 8 ? st.bits + "b" : "", 1, 125, COL.amber);
+    g.textAlign = "right"; text("`?", 238, 125, COL.grey); g.textAlign = "left";
+    $("tread").textContent = "t = " + eng.t;
+    requestAnimationFrame(draw);
+  }
+  scr.addEventListener("click", () => { st.view = (st.view + 1) % 3; });
+
+  // ------------------------------------------------------------ events
+  $("play").onclick = () => (playing ? stopAudio() : startAudio());
+  $("dice").onclick = () => {
+    for (let k = 0; k < 3; k++) { const lo = Math.min(st.lo[k], st.hi[k]), hi = Math.max(st.lo[k], st.hi[k]); st.abc[k] = lo + Math.floor(Math.random() * (hi - lo + 1)); }
+    syncKnobs(); liveAbc();
+  };
+  $("reset").onclick = () => { eng.t = 0; eng.phase = 0; };
+  $("vol").oninput = () => { $("volv").textContent = $("vol").value + "%"; if (gain) gain.gain.value = volume(); };
+  $("rate").oninput = () => { st.rate = sliderToRate(+$("rate").value); $("ratev").textContent = fmtHz(st.rate); liveRate(); };
+  $("step").oninput = () => { st.step = +$("step").value; $("stepv").textContent = "x" + st.step; };
+  $("bits").oninput = () => { st.bits = +$("bits").value; $("bitsv").textContent = st.bits + " bit"; };
+  $("expr").addEventListener("input", () => { clearTimeout(compileTimer); compileTimer = setTimeout(compileNow, 180); });
+
+  // ------------------------------------------------------------ Web Serial availability
+  function serialProblem() {
+    if (!("serial" in navigator)) return "This browser has no Web Serial. To flash over USB, open this page in Chrome, Edge or Opera on a computer. The SD card install works from any browser.";
+    if (!window.isSecureContext) return "Web Serial needs a secure page. Open https://meteteq.github.io/bytestorm/ in Chrome or Edge.";
+    return "";
+  }
+  function showSerialError(e) {
+    const msg = String(e && e.message || e);
+    if (/permission|policy|SecurityError|not allowed/i.test(msg)) {
+      const w = $("serialwarn"); w.hidden = false;
+      w.textContent = "This window is not allowed to open serial ports. Open https://meteteq.github.io/bytestorm/ in its own tab in Chrome or Edge on a computer.";
+    }
+    return msg;
+  }
+  const prob = serialProblem();
+  if (prob) { const w = $("serialwarn"); w.hidden = false; w.textContent = prob; }
+
+  // ------------------------------------------------------------ flasher
+  function b64ToBytes(b64) {
+    const bin = atob(b64.replace(/\s+/g, ""));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  let FW = null;
+  $("sdsave").onclick = () => {
+    if (!FW) FW = b64ToBytes(document.getElementById("fw").textContent);
+    const app = FW.slice(0x10000);
+    const url = URL.createObjectURL(new Blob([app], { type: "application/octet-stream" }));
+    const a = document.createElement("a"); a.href = url; a.download = "Bytestorm-ADV.bin";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    $("sdnote").textContent = "Download started. Copy Bytestorm-ADV.bin to the SD card.";
+  };
+  const flog = $("flog");
+  function fl(s) { flog.textContent += "\n" + s; flog.scrollTop = flog.scrollHeight; }
+  function setStep(n, state) {
+    [...$("steps").children].forEach((el, i) => {
+      el.className = "step" + (i < n ? " done" : i === n ? (state === "fail" ? " fail" : state === "done" ? " done" : " on") : "");
+    });
+  }
+  let busy = false;
+  $("flash").onclick = async () => {
+    if (busy) return;
+    if (prob) { fl("✕ " + prob); return; }
+    if (!window.esptool) { fl("✕ Flasher library failed to load."); return; }
+    busy = true; $("flash").disabled = true;
+    if (livePort) await liveDisconnect();
+    flog.textContent = "";
+    $("pbar").style.width = "0%";
+    let transport = null;
+    try {
+      if (!FW) FW = b64ToBytes(document.getElementById("fw").textContent);
+      setStep(0);
+      const port = await navigator.serial.requestPort({});
+      transport = new esptool.Transport(port, true);
+      const term = { clean() {}, writeLine: (s) => fl(s), write: (s) => { flog.textContent += s; } };
+      const loader = new esptool.ESPLoader({ transport, baudrate: 921600, terminal: term, debugLogging: false });
+      setStep(1);
+      const chip = await loader.main();
+      fl("Chip: " + chip);
+      if (!/ESP32-S3\b/i.test(chip)) throw new Error("This is not an ESP32-S3, so it is not a Cardputer ADV. Nothing was written.");
+      setStep(2);
+      const md5 = window.CryptoJS ? (img) => CryptoJS.MD5(CryptoJS.lib.WordArray.create(img)).toString() : undefined;
+      await loader.writeFlash({
+        fileArray: [{ data: FW, address: 0x0 }],
+        flashMode: "keep", flashFreq: "keep", flashSize: "keep",
+        eraseAll: $("erase").checked, compress: true,
+        reportProgress: (_i, written, total) => { $("pbar").style.width = (100 * written / total).toFixed(1) + "%"; },
+        calculateMD5Hash: md5,
+      });
+      setStep(3);
+      await loader.after("hard_reset");
+      setStep(4, "done");
+      fl("✓ Done. The Cardputer is rebooting into BYTESTORM.");
+    } catch (e) {
+      const msg = showSerialError(e);
+      fl("✕ " + msg);
+      if (/No port selected/i.test(msg)) fl("No port picked. Press Flash again and choose the Cardputer.");
+      else fl("If the port would not sync: unplug, hold G0, plug back in, release G0, then press Flash again.");
+      [...$("steps").children].forEach((el) => { if (el.classList.contains("on")) el.className = "step fail"; });
+    } finally {
+      try { if (transport) await transport.disconnect(); } catch (_) {}
+      busy = false; $("flash").disabled = false;
+    }
+  };
+
+  // ------------------------------------------------------------ live link (USB CDC, 115200)
+  let livePort = null, liveWriter = null, liveReader = null, liveBuf = "";
+  const llog = $("llog");
+  function ll(s) { llog.textContent += "\n" + s; llog.scrollTop = llog.scrollHeight; }
+  for (let i = 1; i <= 8; i++) { const o = document.createElement("option"); o.value = i; o.textContent = "USR" + i; $("lslot").appendChild(o); }
+  async function send(line) {
+    if (!liveWriter) return;
+    await liveWriter.write(new TextEncoder().encode(line + "\n"));
+  }
+  async function readLoop() {
+    const dec = new TextDecoder();
+    try {
+      for (;;) {
+        const { value, done } = await liveReader.read();
+        if (done) break;
+        liveBuf += dec.decode(value, { stream: true });
+        let nl;
+        while ((nl = liveBuf.indexOf("\n")) >= 0) {
+          const line = liveBuf.slice(0, nl).trim(); liveBuf = liveBuf.slice(nl + 1);
+          if (!line) continue;
+          if (line.startsWith("BYTESTORM")) { $("livestat").textContent = line.toLowerCase(); send("STATE"); }
+          if (line.startsWith("STATE ")) { const v = +line.split(" ")[6]; if (v >= 0 && v <= 100) { $("lvol").value = v; $("lvolv").textContent = v + "%"; } }
+          if (line !== "OK") ll("‹ " + line);
+        }
+      }
+    } catch (e) { ll("link closed: " + (e.message || e)); }
+  }
+  async function liveDisconnect() {
+    try { if (liveReader) { await liveReader.cancel(); liveReader.releaseLock(); } } catch (_) {}
+    try { if (liveWriter) liveWriter.releaseLock(); } catch (_) {}
+    try { if (livePort) await livePort.close(); } catch (_) {}
+    livePort = liveWriter = liveReader = null;
+    $("lconnect").textContent = "Connect"; $("lsend").disabled = $("lsave").disabled = true;
+    $("livestat").textContent = "not connected";
+  }
+  $("lconnect").onclick = async () => {
+    if (livePort) { await liveDisconnect(); ll("Disconnected."); return; }
+    if (prob) { ll("✕ " + prob); return; }
+    try {
+      const port = await navigator.serial.requestPort({});
+      await port.open({ baudRate: 115200 });
+      livePort = port; liveWriter = port.writable.getWriter(); liveReader = port.readable.getReader();
+      readLoop();
+      llog.textContent = "Connected. Asking the Cardputer who it is…";
+      $("lconnect").textContent = "Disconnect"; $("lsend").disabled = $("lsave").disabled = false;
+      setTimeout(() => send("HELLO"), 300);
+      setTimeout(() => { if (!/bytestorm/.test($("livestat").textContent)) send("HELLO"); }, 1800);
+    } catch (e) { ll("✕ " + showSerialError(e)); }
+  };
+  async function liveSendAll() {
+    if (!livePort || !$("lsync").checked || !st.fn) return;
+    await send("F " + st.expr); await send("ABC " + st.abc.join(" ")); await send("RATE " + st.rate);
+  }
+  let abcTimer = 0, rateTimer = 0;
+  function liveAbc() { if (!livePort || !$("lsync").checked) return; clearTimeout(abcTimer); abcTimer = setTimeout(() => send("ABC " + st.abc.join(" ")), 40); }
+  function liveRate() { if (!livePort || !$("lsync").checked) return; clearTimeout(rateTimer); rateTimer = setTimeout(() => send("RATE " + st.rate), 60); }
+  let volTimer = 0;
+  $("lvol").oninput = () => {
+    $("lvolv").textContent = $("lvol").value + "%";
+    if (!livePort) return;
+    clearTimeout(volTimer); volTimer = setTimeout(() => send("VOL " + $("lvol").value), 60);
+  };
+  $("lsend").onclick = async () => {
+    if (!compileNow()) { ll("✕ Fix the formula first."); return; }
+    await send("F " + st.expr); await send("ABC " + st.abc.join(" ")); await send("RATE " + st.rate);
+    ll("› sent " + PROGS[st.prog].name);
+  };
+  $("lsave").onclick = async () => {
+    if (!compileNow()) { ll("✕ Fix the formula first."); return; }
+    const name = ($("lname").value || PROGS[st.prog].name.replace(/^(GS\d\d|USR\d) /, "")).replace(/[|\n]/g, " ").slice(0, 12);
+    await send(`SAVE ${$("lslot").value} ${st.rate} ${st.abc.join(" ")} ${name}|${st.expr}`);
+    ll("› saved to USR" + $("lslot").value);
+  };
+
+  // ------------------------------------------------------------ keymap
+  const KEYS = [
+    [["`", "help", "perf"], ["1", "prog 1", "prog"], ["2", "prog 2", "prog"], ["3", "prog 3", "prog"], ["4", "prog 4", "prog"], ["5", "prog 5", "prog"], ["6", "prog 6", "prog"], ["7", "prog 7", "prog"], ["8", "prog 8", "prog"], ["9", "", ""], ["0", "", ""], ["-", "master vol −", "perf"], ["=", "master vol +", "perf"], ["del", "reset · ctrl: reboot", "prog"]],
+    [["tab", "edit formula", "perf"], ["q", "A +", "abc", "wavefold +"], ["w", "B +", "abc", "reverb +"], ["e", "C +", "abc", "stutter"], ["r", "pitch +", "abc", "record WAV"], ["t", "cutoff +", "fx", "tape stop"], ["y", "reso +", "fx"], ["u", "bits +", "fx"], ["i", "echo +", "fx"], ["o", "echo time +", "fx", "save preset"], ["p", "mute", "perf", "rotate screen"], ["[", "drift slower", "perf"], ["]", "drift faster", "perf"], ["\\", "t = 0", "perf"]],
+    [["fn", "", ""], ["shift", "×4 steps", ""], ["a", "A −", "abc", "wavefold −"], ["s", "B −", "abc", "reverb −"], ["d", "C −", "abc", "stutter length"], ["f", "pitch −", "abc", "full screen"], ["g", "cutoff −", "fx", "tilt"], ["h", "reso −", "fx"], ["j", "bits −", "fx"], ["k", "echo −", "fx"], ["l", "echo time −", "fx", "load preset"], [";", "bank up", "prog"], ["'", "drift on/off", "perf"], ["enter", "dice A B C", "perf"]],
+    [["ctrl", "+1-8 store · +del Launcher", "prog"], ["opt", "", ""], ["alt", "", ""], ["z", "t-step −", "abc", "undo / redo"], ["x", "t-step +", "abc", "fn FX off"], ["c", "view", "perf", "theme"], ["v", "reverse", "perf"], ["b", "filter type", "fx"], ["n", "loop shorter", "perf"], ["m", "loop longer", "perf"], [",", "prev prog", "prog"], [".", "bank down", "prog"], ["/", "next prog", "prog"], ["space", "loop on/off", "perf"]],
+  ];
+  const kb = $("kbd");
+  KEYS.flat().forEach(([cap, fn, grp, held]) => {
+    const d = document.createElement("div");
+    d.className = "key" + (grp ? " g-" + grp : "");
+    d.innerHTML = '<span class="cap"></span><span class="fn"></span>';
+    d.firstChild.textContent = cap; d.lastChild.textContent = fn;
+    if (held) { const h = document.createElement("span"); h.className = "held"; h.textContent = held; d.appendChild(h); }
+    kb.appendChild(d);
+  });
+
+  // ------------------------------------------------------------ boot
+  buildKnobs();
+  loadProg(16); // CROWD
+  requestAnimationFrame(draw);
+})();
+</script>
+<script id="fw" type="application/octet-stream">__FW_B64__</script>
+</body>
+</html>

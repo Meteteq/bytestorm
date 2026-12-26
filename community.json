@@ -1,0 +1,2114 @@
+[
+ {
+  "name": "BAGPIPES",
+  "bank": "COMMUNITY",
+  "rate": 22050,
+  "lo": [
+   0,
+   7,
+   4
+  ],
+  "hi": [
+   8,
+   17,
+   16
+  ],
+  "def": [
+   3,
+   12,
+   8
+  ],
+  "expr": "(1+(t>>a)%c+(t>>a)%3)*t>>b",
+  "orig": "(1+(t>>3)%8+(t>>3)%3)*t>>12",
+  "author": "_elevate__",
+  "url": "https://www.reddit.com/r/bytebeat/comments/rul9d3/bagpipes_or_something/"
+ },
+ {
+  "name": "FRACTAL TREES",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   10,
+   5,
+   0
+  ],
+  "hi": [
+   20,
+   15,
+   0
+  ],
+  "def": [
+   15,
+   10,
+   0
+  ],
+  "expr": "t*(t^t+(t>>a|1)^(t-1280^t)>>b)",
+  "orig": "t*(t^t+(t>>15|1)^(t-1280^t)>>10)",
+  "author": "216",
+  "url": "https://youtu.be/tCRPUv8V22o?t=345"
+ },
+ {
+  "name": "ROBOT BRUSH",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   400,
+   2,
+   0
+  ],
+  "hi": [
+   1600,
+   8,
+   0
+  ],
+  "def": [
+   800,
+   4,
+   0
+  ],
+  "expr": "((t/a|10)*t&85)-t&t/b",
+  "orig": "((t/800|10)*t&85)-t&t/4",
+  "author": "87634218675342",
+  "url": "https://www.reddit.com/r/bytebeat/comments/1arusin/robot_toothbrush_in_bytebeat/"
+ },
+ {
+  "name": "IT WONT STOP",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   200,
+   200,
+   0
+  ],
+  "hi": [
+   802,
+   800,
+   0
+  ],
+  "def": [
+   401,
+   400,
+   0
+  ],
+  "expr": "t*(t/a^t/b)",
+  "orig": "t*(t/401^t/400)",
+  "author": "a2aaron",
+  "url": "https://www.reddit.com/r/bytebeat/comments/20km9l/cool_equations/"
+ },
+ {
+  "name": "STSTUTUTTERTER",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   4,
+   8
+  ],
+  "hi": [
+   13,
+   14,
+   18
+  ],
+  "def": [
+   8,
+   9,
+   13
+  ],
+  "expr": "t* -(t>>a|t|t>>b|t>>c)^t",
+  "orig": "t*-(t>>8|t|t>>9|t>>13)^t",
+  "author": "a2aaron",
+  "url": "https://www.reddit.com/r/bytebeat/comments/20km9l/cool_equations/"
+ },
+ {
+  "name": "WAIVER",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   45,
+   45,
+   0
+  ],
+  "hi": [
+   182,
+   180,
+   0
+  ],
+  "def": [
+   91,
+   90,
+   0
+  ],
+  "expr": "(t/a&t^t/b&t)-1",
+  "orig": "(t/91&t^t/90&t)-1",
+  "author": "a2aaron",
+  "url": "https://www.reddit.com/r/bytebeat/comments/20km9l/cool_equations/"
+ },
+ {
+  "name": "FREQ DANCER",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   0,
+   62
+  ],
+  "hi": [
+   13,
+   9,
+   250
+  ],
+  "def": [
+   8,
+   4,
+   125
+  ],
+  "expr": "t%c&t>>a|t>>b|t*t>>a&t>>a",
+  "orig": "t%125&t>>8|t>>4|t*t>>8&t>>8",
+  "author": "ANON256-64",
+  "url": "https://www.reddit.com/r/bytebeat/comments/11krrl8/frequency_dancer/"
+ },
+ {
+  "name": "BASEMENT",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   7,
+   0,
+   0
+  ],
+  "hi": [
+   17,
+   0,
+   0
+  ],
+  "def": [
+   12,
+   0,
+   0
+  ],
+  "expr": "t/(0xF0015*t&t>>a)|t*(0xF0015*t&t>>a)-1",
+  "orig": "t/(0xF0015*t&t>>12)|t*(0xF0015*t&t>>12)-1",
+  "author": "ANON256-64",
+  "url": "https://www.reddit.com/r/bytebeat/comments/1atswzl/bytebreak/?rdt=37311&onetap_auto=true"
+ },
+ {
+  "name": "MADE A THING",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   3,
+   0
+  ],
+  "hi": [
+   15,
+   13,
+   9
+  ],
+  "def": [
+   10,
+   8,
+   4
+  ],
+  "expr": "(t>>a|t*5)&(t>>b|t*4)&(t>>c|t*6)",
+  "orig": "(t>>10|t*5)&(t>>8|t*4)&(t>>4|t*6)",
+  "author": "Anonymous",
+  "url": "https://dollchan.net/btb/res/3.html#78"
+ },
+ {
+  "name": "ELECTROHOUSE",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   1,
+   0
+  ],
+  "hi": [
+   9,
+   4,
+   0
+  ],
+  "def": [
+   4,
+   2,
+   0
+  ],
+  "expr": "t>>t%(t%b?t&32768?41:t&16384?51:61:34)&t>>a",
+  "orig": "t>>t%(t%2?t&32768?41:t&16384?51:61:34)&t>>4",
+  "author": "Anonymous from",
+  "url": "https://arhivach.xyz/storage/a/9b/a9b7e820d10e52493570894ed002b9a5.jpg"
+ },
+ {
+  "name": "FRACTAL MUSIC",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   3,
+   4
+  ],
+  "hi": [
+   17,
+   13,
+   14
+  ],
+  "def": [
+   12,
+   8,
+   9
+  ],
+  "expr": "(1+(t>>a))*(t^t+(t>>b&3|t>>c&11| -t>>10&14))",
+  "orig": "(1+(t>>12))*(t^t+(t>>8&3|t>>9&11|-t>>10&14))",
+  "author": "ANoUserXD",
+  "url": "https://dollchan.net/btb/res/2628.html#2665"
+ },
+ {
+  "name": "CA98 PLUS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   4,
+   5,
+   3
+  ],
+  "hi": [
+   14,
+   15,
+   13
+  ],
+  "def": [
+   9,
+   10,
+   8
+  ],
+  "expr": "t*(0xCA98CA98CA98>>(t>>a&t>>b)&15)&t>>c",
+  "orig": "t*(0xCA98CA98CA98>>(t>>9&t>>10)&15)&t>>8",
+  "author": "aturned777",
+  "url": "https://www.reddit.com/r/bytebeat/comments/11t7y2b/slightly_improved_version_of_rrolas/"
+ },
+ {
+  "name": "MODEM RHYTHM",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   6,
+   0
+  ],
+  "hi": [
+   9,
+   16,
+   0
+  ],
+  "def": [
+   4,
+   11,
+   0
+  ],
+  "expr": "(-t&t>>a&t>>a&t>>b)-1& -t>>a",
+  "orig": "(-t&t>>4&t>>4&t>>11)-1&-t>>4",
+  "author": "aturned777",
+  "url": "https://www.reddit.com/r/bytebeat/comments/11t8clc/modem_melody_rhythm/"
+ },
+ {
+  "name": "CA98 REMIX",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   4,
+   3,
+   0
+  ],
+  "hi": [
+   14,
+   13,
+   0
+  ],
+  "def": [
+   9,
+   8,
+   0
+  ],
+  "expr": "t*(0xCA98CA98>>(t>>a&30)&15)|t>>b|t<<(t>>a)^80000/(t&4095)",
+  "orig": "t*(0xCA98CA98>>(t>>9&30)&15)|t>>8|t<<(t>>9)^80000/(t&4095)",
+  "author": "awogler9124812",
+  "url": "https://www.reddit.com/r/bytebeat/comments/14avwx0/ca98_remix_or_smth/"
+ },
+ {
+  "name": "CELEPHAIS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   1,
+   4,
+   8
+  ],
+  "hi": [
+   11,
+   14,
+   32
+  ],
+  "def": [
+   6,
+   9,
+   16
+  ],
+  "expr": "t+(t^t>>a)-t*((t%c?2:6)&t>>b)",
+  "orig": "t+(t^t>>6)-t*((t%16?2:6)&t>>9)",
+  "author": "bear @ celepha",
+  "url": "http://viznut.fi/demos/unix/bytebeat_formulas.txt"
+ },
+ {
+  "name": "BEYON LONG",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   1,
+   6,
+   0
+  ],
+  "hi": [
+   11,
+   16,
+   6
+  ],
+  "def": [
+   6,
+   11,
+   1
+  ],
+  "expr": "t>>a^t&37|t+(t^t>>b)-t*((t%24?2:6)&t>>b)^t<<c&(t&598?t>>4:t>>10)",
+  "orig": "t>>6^t&37|t+(t^t>>11)-t*((t%24?2:6)&t>>11)^t<<1&(t&598?t>>4:t>>10)",
+  "author": "beyon",
+  "url": "http://countercomplex.blogspot.com/2011/10/algorithmic-symphonies-from-one-line-of.html?showComment=1318081308422#c4945456935852459432"
+ },
+ {
+  "name": "FRACTAL MELODY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   4,
+   1,
+   0
+  ],
+  "hi": [
+   14,
+   26,
+   0
+  ],
+  "def": [
+   9,
+   13,
+   0
+  ],
+  "expr": "(t>>a^(t>>a)-1^1)%b*t",
+  "orig": "(t>>9^(t>>9)-1^1)%13*t",
+  "author": "Blueberry",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=12#c389114"
+ },
+ {
+  "name": "ELECTROHOUSE2",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   1,
+   1
+  ],
+  "hi": [
+   9,
+   9,
+   11
+  ],
+  "def": [
+   4,
+   3,
+   5
+  ],
+  "expr": "t>>t%(t%2?t&32768?41:t&16384?51:61:34)&(t/9&t/7|t/5&t/3|t|t*b&t*c|t*7&t*9)>>a",
+  "orig": "t>>t%(t%2?t&32768?41:t&16384?51:61:34)&(t/9&t/7|t/5&t/3|t|t*3&t*5|t*7&t*9)>>4",
+  "author": "Chasyxx",
+  "url": "https://www.reddit.com/r/bytebeat/comments/qi3enp/with_new_bytecodes_already_posted_here_are_all/"
+ },
+ {
+  "name": "MODEM MELODY II",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   7,
+   0,
+   3
+  ],
+  "hi": [
+   17,
+   9,
+   13
+  ],
+  "def": [
+   12,
+   4,
+   8
+  ],
+  "expr": "(((t&t>>a)*(t>>b|t>>c)&255)+((t>>a)-1&1?t^t>>t^(t^t>>t)+((t>>15)+1):0))/2",
+  "orig": "(((t&t>>12)*(t>>4|t>>8)&255)+((t>>12)-1&1?t^t>>t^(t^t>>t)+((t>>15)+1):0))/2",
+  "author": "Chasyxx",
+  "url": "https://www.reddit.com/r/bytebeat/comments/10bh30y/modem_melody_ii/"
+ },
+ {
+  "name": "NO LIMIT BASIC",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   12,
+   11,
+   0
+  ],
+  "hi": [
+   22,
+   21,
+   9
+  ],
+  "def": [
+   17,
+   16,
+   4
+  ],
+  "expr": "t*(t>>a&1?t>>b&1?24:21:16)>>c|t>>6^t>>8",
+  "orig": "t*(t>>17&1?t>>16&1?24:21:16)>>4|t>>6^t>>8",
+  "author": "Chasyxx",
+  "url": "https://www.reddit.com/r/bytebeat/comments/1ab6j79/no_limit_basic/"
+ },
+ {
+  "name": "OBBY T*",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   4,
+   0
+  ],
+  "hi": [
+   17,
+   14,
+   9
+  ],
+  "def": [
+   12,
+   9,
+   4
+  ],
+  "expr": "t*((t>>a|t>>b)&241&t>>c)",
+  "orig": "t*((t>>12|t>>9)&241&t>>4)",
+  "author": "Cool_ObbyDevel",
+  "url": "https://www.reddit.com/r/bytebeat/comments/120lr7l/t/"
+ },
+ {
+  "name": "ACID DUBSTEP",
+  "bank": "COMMUNITY",
+  "rate": 44100,
+  "lo": [
+   8,
+   7,
+   4
+  ],
+  "hi": [
+   18,
+   17,
+   16
+  ],
+  "def": [
+   13,
+   12,
+   8
+  ],
+  "expr": "t*(-t>>(t>>a)%c+2&(t>>b)%256)/4+(1048576/(t%65536)&128)",
+  "orig": "t*(-t>>(t>>13)%8+2&(t>>12)%256)/4+(1048576/(t%65536)&128)",
+  "author": "D3nsch\u00f8t",
+  "url": "https://www.reddit.com/r/bytebeat/comments/1bhzch8/idk_what_to_call_this_either/"
+ },
+ {
+  "name": "WEIRD THINGY",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   1,
+   3,
+   2
+  ],
+  "hi": [
+   11,
+   13,
+   12
+  ],
+  "def": [
+   6,
+   8,
+   7
+  ],
+  "expr": "(t&t>>a)+(t|t>>b)+(t|t>>c)+(t|t>>9)",
+  "orig": "(t&t>>6)+(t|t>>8)+(t|t>>7)+(t|t>>9)",
+  "author": "Decent-Manager",
+  "url": "https://www.reddit.com/r/bytebeat/comments/rbmtv1/weird_thingy_music/"
+ },
+ {
+  "name": "ECHO NON-JS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   5,
+   0
+  ],
+  "hi": [
+   17,
+   15,
+   7
+  ],
+  "def": [
+   12,
+   10,
+   2
+  ],
+  "expr": "t*(t>>a)<<(-t>>b&7)& -t>>c",
+  "orig": "t*(t>>12)<<(-t>>10&7)&-t>>2",
+  "author": "Devan Wolf",
+  "url": "https://dollchan.net/btb/res/3.html#224"
+ },
+ {
+  "name": "STEPDOWN",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   7,
+   0
+  ],
+  "hi": [
+   15,
+   17,
+   0
+  ],
+  "def": [
+   10,
+   12,
+   0
+  ],
+  "expr": "t*(t>>(t>>a&7)&t>>b)",
+  "orig": "t*(t>>(t>>10&7)&t>>12)",
+  "author": "Devan Wolf",
+  "url": "https://dollchan.net/btb/res/3.html#224"
+ },
+ {
+  "name": "PERCUSSION",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   0
+  ],
+  "hi": [
+   8,
+   9,
+   10
+  ],
+  "def": [
+   3,
+   4,
+   5
+  ],
+  "expr": "-t*(t>>a|t>>b|t>>c|t>>6|t>>7)-t",
+  "orig": "-t*(t>>3|t>>4|t>>5|t>>6|t>>7)-t",
+  "author": "Devan Wolf",
+  "url": "https://dollchan.net/btb/res/3.html#224"
+ },
+ {
+  "name": "TUNNEL",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   6,
+   1,
+   1
+  ],
+  "hi": [
+   16,
+   11,
+   86
+  ],
+  "def": [
+   11,
+   6,
+   43
+  ],
+  "expr": "(c*(t|t>>a)&255)*(8| ~t>>b&55)>>b",
+  "orig": "(43*(t|t>>11)&255)*(8|~t>>6&55)>>6",
+  "author": "Devan Wolf",
+  "url": "https://dollchan.net/btb/res/3.html#224"
+ },
+ {
+  "name": "STIMMER MIX",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   8,
+   6,
+   4
+  ],
+  "hi": [
+   18,
+   16,
+   14
+  ],
+  "def": [
+   13,
+   11,
+   9
+  ],
+  "expr": "(t*(4|t>>a&3)>>(~t>>b&1)&128|t*(t>>b&t>>a)*(~t>>c&3)&127)^(t&4096?(t*(t^t%255)|t>>4)>>1:t>>3|(t&8192?t<<2:t))",
+  "orig": "(t*(4|t>>13&3)>>(~t>>11&1)&128|t*(t>>11&t>>13)*(~t>>9&3)&127)^(t&4096?(t*(t^t%255)|t>>4)>>1:t>>3|(t&8192?t<<2:t))",
+  "author": "Devan Wolf",
+  "url": "https://dollchan.net/btb/res/3.html#224"
+ },
+ {
+  "name": "DUCK HUNT",
+  "bank": "COMMUNITY",
+  "rate": 11025,
+  "lo": [
+   4,
+   0,
+   1
+  ],
+  "hi": [
+   14,
+   9,
+   26
+  ],
+  "def": [
+   9,
+   4,
+   13
+  ],
+  "expr": "((t>>a^(t>>a)-1^1)%c*t&31)*(2+(t>>b))",
+  "orig": "((t>>9^(t>>9)-1^1)%13*t&31)*(2+(t>>4))",
+  "author": "Diicorp95",
+  "url": "https://www.reddit.com/r/bytebeat/comments/s4oi7c/11025_hz_duck_hunt/"
+ },
+ {
+  "name": "CHAOS CRAZY",
+  "bank": "COMMUNITY",
+  "rate": 22050,
+  "lo": [
+   7,
+   3,
+   0
+  ],
+  "hi": [
+   17,
+   13,
+   0
+  ],
+  "def": [
+   12,
+   8,
+   0
+  ],
+  "expr": "(t^t>>a)*t>>b",
+  "orig": "(t^t>>12)*t>>8",
+  "author": "emelchenko",
+  "url": "https://www.reddit.com/r/bytebeat/comments/120dijk/chaotic_craziness/"
+ },
+ {
+  "name": "CROWD II",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   2,
+   7,
+   0
+  ],
+  "hi": [
+   12,
+   17,
+   9
+  ],
+  "def": [
+   7,
+   12,
+   4
+  ],
+  "expr": "2*t^2*t+(t>>a)&t>>b|t>>c-(1^7&t>>19)|t>>a",
+  "orig": "2*t^2*t+(t>>7)&t>>12|t>>4-(1^7&t>>19)|t>>7",
+  "author": "erlehmann",
+  "url": "https://github.com/erlehmann/algorithmic-symphonies/blob/master/crowd/"
+ },
+ {
+  "name": "DELAY FEEL",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   1,
+   0
+  ],
+  "hi": [
+   7,
+   11,
+   8
+  ],
+  "def": [
+   2,
+   6,
+   3
+  ],
+  "expr": "(t>>a)*(t>>b)|t>>c^t>>4",
+  "orig": "(t>>2)*(t>>6)|t>>3^t>>4",
+  "author": "feeshbread",
+  "url": "https://www.reddit.com/r/bytebeat/comments/1g78kj1/comment/lstloac/"
+ },
+ {
+  "name": "ROBOT RUNAWAY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   3,
+   4
+  ],
+  "hi": [
+   10,
+   13,
+   14
+  ],
+  "def": [
+   5,
+   8,
+   9
+  ],
+  "expr": "(t&64|t>>a)^(t&33|t>>b)^(t&14|t>>c|t&76)^(t|187)^t*(t>>b&838+t>>13)&644",
+  "orig": "(t&64|t>>5)^(t&33|t>>8)^(t&14|t>>9|t&76)^(t|187)^t*(t>>8&838+t>>13)&644",
+  "author": "frenzy",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=6#c388680"
+ },
+ {
+  "name": "TECHNO",
+  "bank": "COMMUNITY",
+  "rate": 11025,
+  "lo": [
+   1,
+   1,
+   5
+  ],
+  "hi": [
+   22,
+   26,
+   20
+  ],
+  "def": [
+   11,
+   13,
+   10
+  ],
+  "expr": "(((t/c|0)^(t/c|0)-1280)%a*t/2&127)+(((t/640|0)^(t/640|0)-2)%b*t/2&127)",
+  "orig": "(((t/10|0)^(t/10|0)-1280)%11*t/2&127)+(((t/640|0)^(t/640|0)-2)%13*t/2&127)",
+  "author": "Gabriel Miceli",
+  "url": "https://youtu.be/V4GfkFbDojc?t=314"
+ },
+ {
+  "name": "SAWTOOTH MUSIC",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   6,
+   0,
+   0
+  ],
+  "hi": [
+   16,
+   0,
+   0
+  ],
+  "def": [
+   11,
+   0,
+   0
+  ],
+  "expr": "t*((t-2296&t)>>a)",
+  "orig": "t*((t-2296&t)>>11)",
+  "author": "Gabriel Miceli",
+  "url": "https://youtu.be/V4GfkFbDojc?t=351"
+ },
+ {
+  "name": "HARISM",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   9,
+   13
+  ],
+  "hi": [
+   6,
+   19,
+   23
+  ],
+  "def": [
+   1,
+   14,
+   18
+  ],
+  "expr": "3*((t>>a)+20)*t>>b*t>>c",
+  "orig": "3*((t>>1)+20)*t>>14*t>>18",
+  "author": "harism",
+  "url": "http://viznut.fi/demos/unix/bytebeat_formulas.txt"
+ },
+ {
+  "name": "B-LINK",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   9,
+   13,
+   7
+  ],
+  "hi": [
+   19,
+   23,
+   17
+  ],
+  "def": [
+   14,
+   18,
+   12
+  ],
+  "expr": "(((t>>(t>>a)%4)+t*(1+(1+(t>>b)%6)*(t>>c)*(t>>13)%8))/4| -t>>5)+20",
+  "orig": "(((t>>(t>>14)%4)+t*(1+(1+(t>>18)%6)*(t>>12)*(t>>13)%8))/4|-t>>5)+20",
+  "author": "hcdphobe",
+  "url": "https://dollchan.net/btb/res/163.html#890"
+ },
+ {
+  "name": "ISIS MELODY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   5,
+   9
+  ],
+  "hi": [
+   7,
+   15,
+   19
+  ],
+  "def": [
+   2,
+   10,
+   14
+  ],
+  "expr": "(~t>>a)*(2+(42&2*t*(7&t>>b))<(24&t*((3&t>>c)+2)))",
+  "orig": "(~t>>2)*(2+(42&2*t*(7&t>>10))<(24&t*((3&t>>14)+2)))",
+  "author": "isislovecruft",
+  "url": "https://www.noisebridge.net/wiki/Bytebeat"
+ },
+ {
+  "name": "K0370 BEAT",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   4,
+   11,
+   0
+  ],
+  "hi": [
+   14,
+   21,
+   9
+  ],
+  "def": [
+   9,
+   16,
+   4
+  ],
+  "expr": "t*t>>a|t*(t>>b)|t>>c",
+  "orig": "t*t>>9|t*(t>>16)|t>>4",
+  "author": "k0370_",
+  "url": "https://dollchan.net/btb/res/3.html#258"
+ },
+ {
+  "name": "BEAT THING",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   1
+  ],
+  "hi": [
+   10,
+   9,
+   12
+  ],
+  "def": [
+   5,
+   4,
+   6
+  ],
+  "expr": "(c*t&t>>a|127*t>>b)>>t/64&t>>a|t>>b|t>>t/64",
+  "orig": "(6*t&t>>5|127*t>>4)>>t/64&t>>5|t>>4|t>>t/64",
+  "author": "k0370_",
+  "url": "https://dollchan.net/btb/res/3.html#258"
+ },
+ {
+  "name": "ARP EATS ITSELF",
+  "bank": "COMMUNITY",
+  "rate": 44100,
+  "lo": [
+   0,
+   3,
+   6
+  ],
+  "hi": [
+   6,
+   13,
+   16
+  ],
+  "def": [
+   1,
+   8,
+   11
+  ],
+  "expr": "((t>>a)*(15&0x234568a0>>(t>>b&28))|t>>a>>(t>>c)^t>>12)+(t>>4&t&24)",
+  "orig": "((t>>1)*(15&0x234568a0>>(t>>8&28))|t>>1>>(t>>11)^t>>12)+(t>>4&t&24)",
+  "author": "kb",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=8#c388898"
+ },
+ {
+  "name": "NO ARRAY SONG",
+  "bank": "COMMUNITY",
+  "rate": 44100,
+  "lo": [
+   7,
+   11,
+   0
+  ],
+  "hi": [
+   17,
+   21,
+   9
+  ],
+  "def": [
+   12,
+   16,
+   4
+  ],
+  "expr": "(t/t+(t>>a)%6+(t>>b)%3)*10*t>>c",
+  "orig": "(t/t+(t>>12)%6+(t>>16)%3)*10*t>>4",
+  "author": "kOLbOSa_exe",
+  "url": "https://www.reddit.com/r/bytebeat/comments/qjmy4v/no_array_array_song/"
+ },
+ {
+  "name": "INDUSTRIALITY",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   8,
+   5,
+   7
+  ],
+  "hi": [
+   18,
+   15,
+   17
+  ],
+  "def": [
+   13,
+   10,
+   12
+  ],
+  "expr": "t*((t>>a)%8+1)&t*((t>>b&4|t>>c&6|t>>16&12)&6|(t>>18)%8)-(-t>>16)%4*9",
+  "orig": "t*((t>>13)%8+1)&t*((t>>10&4|t>>12&6|t>>16&12)&6|(t>>18)%8)-(-t>>16)%4*9",
+  "author": "kOLbOSa_exe",
+  "url": "https://www.reddit.com/r/bytebeat/comments/x9odix/%C9%AA%C9%B4%C9%97%CA%8A%CA%82%CA%88%C9%BE%C9%AA%CA%8C%CA%9F%C9%AA%CA%88%C9%A4/"
+ },
+ {
+  "name": "MODEM MELODY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   0,
+   3
+  ],
+  "hi": [
+   17,
+   9,
+   13
+  ],
+  "def": [
+   12,
+   4,
+   8
+  ],
+  "expr": "(t&t>>a)*(t>>b|t>>c)",
+  "orig": "(t&t>>12)*(t>>4|t>>8)",
+  "author": "krcko",
+  "url": "http://viznut.fi/demos/unix/bytebeat_formulas.txt"
+ },
+ {
+  "name": "ARP",
+  "bank": "COMMUNITY",
+  "rate": 44100,
+  "lo": [
+   0,
+   13,
+   10
+  ],
+  "hi": [
+   6,
+   23,
+   20
+  ],
+  "def": [
+   1,
+   18,
+   15
+  ],
+  "expr": "(t>>a+(t>>b&1))*(t%(4+(t>>c&7)))",
+  "orig": "(t>>1+(t>>18&1))*(t%(4+(t>>15&7)))",
+  "author": "lhphr",
+  "url": "https://dollchan.net/btb/res/44.html#44"
+ },
+ {
+  "name": "FRERE JACQUES",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   2,
+   10,
+   3
+  ],
+  "hi": [
+   12,
+   20,
+   13
+  ],
+  "def": [
+   7,
+   15,
+   8
+  ],
+  "expr": "10*(t>>a|3*t|t>>(t>>b))+(t>>c&5)",
+  "orig": "10*(t>>7|3*t|t>>(t>>15))+(t>>8&5)",
+  "author": "Lord Graga",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=7#c388764"
+ },
+ {
+  "name": "LEMMINGS MARCH",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   0
+  ],
+  "hi": [
+   10,
+   9,
+   0
+  ],
+  "def": [
+   5,
+   4,
+   0
+  ],
+  "expr": "t>>a|t<<b|t&1023^1981|t-67>>b",
+  "orig": "t>>5|t<<4|t&1023^1981|t-67>>4",
+  "author": "marmakoide",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=7#c388798"
+ },
+ {
+  "name": "DERP HERP",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   8,
+   0,
+   0
+  ],
+  "hi": [
+   18,
+   9,
+   10
+  ],
+  "def": [
+   13,
+   4,
+   5
+  ],
+  "expr": "t*(322376503>>(t>>a&27)&127)|t>>b|t<<c",
+  "orig": "t*(322376503>>(t>>13&27)&127)|t>>4|t<<5",
+  "author": "marmakoide",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=10#c388980"
+ },
+ {
+  "name": "POLKA",
+  "bank": "COMMUNITY",
+  "rate": 11025,
+  "lo": [
+   0,
+   6,
+   7
+  ],
+  "hi": [
+   8,
+   16,
+   17
+  ],
+  "def": [
+   3,
+   11,
+   12
+  ],
+  "expr": "~t>>a&(t>>b&1?5:4-(t>>c&1))*t&(t>>7)+t",
+  "orig": "~t>>3&(t>>11&1?5:4-(t>>12&1))*t&(t>>7)+t",
+  "author": "May_I_Change_M",
+  "url": "https://www.reddit.com/r/bytebeat/comments/ye43du/bytebeat_polka/"
+ },
+ {
+  "name": "BM9 HARMONY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   2,
+   0
+  ],
+  "hi": [
+   13,
+   12,
+   9
+  ],
+  "def": [
+   8,
+   7,
+   4
+  ],
+  "expr": "2*t&t>>a|5*t&t>>b|9*t&t>>c|15*t&t>>c",
+  "orig": "2*t&t>>8|5*t&t>>7|9*t&t>>4|15*t&t>>4",
+  "author": "May_I_Change_M",
+  "url": "https://www.reddit.com/r/bytebeat/comments/yi1cf9/u_wot_m9/"
+ },
+ {
+  "name": "1FCCCF1",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   11,
+   5
+  ],
+  "hi": [
+   6,
+   21,
+   15
+  ],
+  "def": [
+   1,
+   16,
+   10
+  ],
+  "expr": "(t>>a)*(1<<(t>>b&3))*(0x1fccccf1>>(t>>c)*(t>>11)&7)|t>>3|128-((t&4095)>>8?0:t*(t^t%9)&63|t>>2)",
+  "orig": "(t>>1)*(1<<(t>>16&3))*(0x1fccccf1>>(t>>10)*(t>>11)&7)|t>>3|128-((t&4095)>>8?0:t*(t^t%9)&63|t>>2)",
+  "author": "orion_aboy",
+  "url": "https://www.reddit.com/r/bytebeat/comments/106vxa3/1fcccf1_c_compatible_version/"
+ },
+ {
+  "name": "CA98",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   4,
+   3,
+   0
+  ],
+  "hi": [
+   14,
+   13,
+   0
+  ],
+  "def": [
+   9,
+   8,
+   0
+  ],
+  "expr": "t*(0xCA98CA98>>(t>>a&30)&15)|t>>b",
+  "orig": "t*(0xCA98CA98>>(t>>9&30)&15)|t>>8",
+  "author": "rrrola",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=9#c388902"
+ },
+ {
+  "name": "FLOPPY SPINNER",
+  "bank": "COMMUNITY",
+  "rate": 11025,
+  "lo": [
+   7,
+   5,
+   6
+  ],
+  "hi": [
+   17,
+   15,
+   16
+  ],
+  "def": [
+   12,
+   10,
+   11
+  ],
+  "expr": "t*(39&t>>a-t*(43&t>>b)/t*(49&t>>c)&t>>8)%200",
+  "orig": "t*(39&t>>12-t*(43&t>>10)/t*(49&t>>11)&t>>8)%200",
+  "author": "rubi",
+  "url": "https://www.reddit.com/r/bytebeat/comments/r58bdq/floppy_spinner_reposted_because_when_you_click/"
+ },
+ {
+  "name": "EMOTIONAL",
+  "bank": "COMMUNITY",
+  "rate": 16000,
+  "lo": [
+   9,
+   5,
+   7
+  ],
+  "hi": [
+   19,
+   15,
+   17
+  ],
+  "def": [
+   14,
+   10,
+   12
+  ],
+  "expr": "t*(4&t>>a)+t*(3-(4&t>>b))*(2+(5&t>>c))",
+  "orig": "t*(4&t>>14)+t*(3-(4&t>>10))*(2+(5&t>>12))",
+  "author": "rubi",
+  "url": "https://www.reddit.com/r/bytebeat/comments/r7xva3/sounds_so_emotional_16k_hz/"
+ },
+ {
+  "name": "BLOBFISH PARTY",
+  "bank": "COMMUNITY",
+  "rate": 11025,
+  "lo": [
+   3,
+   4,
+   0
+  ],
+  "hi": [
+   13,
+   14,
+   8
+  ],
+  "def": [
+   8,
+   9,
+   3
+  ],
+  "expr": "t*(t&8192?7:5)*(6-(3&t>>a)+(3&t>>b))>>(3& -t>>(t&2048?2:11))|t>>c",
+  "orig": "t*(t&8192?7:5)*(6-(3&t>>8)+(3&t>>9))>>(3&-t>>(t&2048?2:11))|t>>3",
+  "author": "rubi",
+  "url": "https://www.reddit.com/r/bytebeat/comments/rez7uh/blobfish_party_made_by_experimenting_with_the/"
+ },
+ {
+  "name": "JAUNTY TUNE",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   0,
+   5
+  ],
+  "hi": [
+   17,
+   6,
+   15
+  ],
+  "def": [
+   12,
+   1,
+   10
+  ],
+  "expr": "t*(t>>a)*64+(t>>b)*(t>>c)*(t>>11)*48>>((t>>16|t>>17)&1)",
+  "orig": "t*(t>>12)*64+(t>>1)*(t>>10)*(t>>11)*48>>((t>>16|t>>17)&1)",
+  "author": "ryg",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=17#c389829"
+ },
+ {
+  "name": "C64 GAME",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   3,
+   0
+  ],
+  "hi": [
+   17,
+   13,
+   9
+  ],
+  "def": [
+   12,
+   8,
+   4
+  ],
+  "expr": "t*(t>>(t&4096?t*t>>a:t>>a))|t<<(t>>b)|t>>c",
+  "orig": "t*(t>>(t&4096?t*t>>12:t>>12))|t<<(t>>8)|t>>4",
+  "author": "skurk",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=8#c388896"
+ },
+ {
+  "name": "EXPLOSIONS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   0
+  ],
+  "hi": [
+   7,
+   10,
+   0
+  ],
+  "def": [
+   2,
+   5,
+   0
+  ],
+  "expr": "(t>>a)*(t>>b)|t>>b",
+  "orig": "(t>>2)*(t>>5)|t>>5",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "WHEEZING MODEM",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   5
+  ],
+  "hi": [
+   7,
+   10,
+   15
+  ],
+  "def": [
+   2,
+   5,
+   10
+  ],
+  "expr": "100*((t<<a|t>>b|t^63)&(t<<c|t>>11))",
+  "orig": "100*((t<<2|t>>5|t^63)&(t<<10|t>>11))",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "ROBOCOP",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   3,
+   0
+  ],
+  "hi": [
+   7,
+   13,
+   0
+  ],
+  "def": [
+   2,
+   8,
+   0
+  ],
+  "expr": "(t>>a)*(t&(t&32768?16:24)|t>>(t>>b&28))|t>>a",
+  "orig": "(t>>2)*(t&(t&32768?16:24)|t>>(t>>8&28))|t>>2",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "TOY PHONE",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   0,
+   1
+  ],
+  "hi": [
+   15,
+   10,
+   32
+  ],
+  "def": [
+   10,
+   5,
+   16
+  ],
+  "expr": "t*((t>>a|t%c*t>>b)&8*t>>a&18)",
+  "orig": "t*((t>>10|t%16*t>>5)&8*t>>10&18)",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "TRANCE BEAT",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   8,
+   64,
+   0
+  ],
+  "hi": [
+   32,
+   256,
+   0
+  ],
+  "def": [
+   16,
+   128,
+   0
+  ],
+  "expr": "t>>(t%a?4:6)|t>>(t%b?10:4)",
+  "orig": "t>>(t%16?4:6)|t>>(t%128?10:4)",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "BRAIN BURNER",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   2,
+   0,
+   0
+  ],
+  "hi": [
+   12,
+   0,
+   0
+  ],
+  "def": [
+   7,
+   0,
+   0
+  ],
+  "expr": "129*t%(t>>a)",
+  "orig": "129*t%(t>>7)",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "ARABIC BEAT",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   0,
+   0
+  ],
+  "hi": [
+   15,
+   9,
+   0
+  ],
+  "def": [
+   10,
+   4,
+   0
+  ],
+  "expr": "t%((t& -16|t>>a)&42)*4|t>>b",
+  "orig": "t%((t&-16|t>>10)&42)*4|t>>4",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "GAME LEVEL",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   6,
+   9,
+   3
+  ],
+  "hi": [
+   16,
+   19,
+   13
+  ],
+  "def": [
+   11,
+   14,
+   8
+  ],
+  "expr": "t*(2-(1& -t>>a))*(5+(2&t>>b))>>(3&t>>c)|t>>2",
+  "orig": "t*(2-(1&-t>>11))*(5+(2&t>>14))>>(3&t>>8)|t>>2",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "FIGHT",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   10,
+   1
+  ],
+  "hi": [
+   13,
+   20,
+   8
+  ],
+  "def": [
+   8,
+   15,
+   2
+  ],
+  "expr": "c*t*(t&16384?6:5)*(4-(3&t>>a))>>(3& -t>>b)|t>>(t&4096?3:4)",
+  "orig": "2*t*(t&16384?6:5)*(4-(3&t>>8))>>(3&-t>>15)|t>>(t&4096?3:4)",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "HARD LEVEL",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   0,
+   0
+  ],
+  "hi": [
+   13,
+   0,
+   0
+  ],
+  "def": [
+   8,
+   0,
+   0
+  ],
+  "expr": "t*(t&16384?7:5)*(5-(3&t>>a))>>(3& -t>>(t&4096?2:16))|t>>(t&16384?t&4096?3:4:3)",
+  "orig": "t*(t&16384?7:5)*(5-(3&t>>8))>>(3&-t>>(t&4096?2:16))|t>>(t&16384?t&4096?3:4:3)",
+  "author": "SthephanShi",
+  "url": ""
+ },
+ {
+  "name": "TIME RUNS OUT",
+  "bank": "COMMUNITY",
+  "rate": 11025,
+  "lo": [
+   4,
+   3,
+   0
+  ],
+  "hi": [
+   14,
+   13,
+   8
+  ],
+  "def": [
+   9,
+   8,
+   3
+  ],
+  "expr": "t*(t&16384?7:5)*(3-(3&t>>a)+(3&t>>b))>>(3& -t>>(t&4096?2:16))|t>>c",
+  "orig": "t*(t&16384?7:5)*(3-(3&t>>9)+(3&t>>8))>>(3&-t>>(t&4096?2:16))|t>>3",
+  "author": "SthephanShi",
+  "url": "https://www.reddit.com/r/bytebeat/comments/q9owio/the_time_is_running_out/"
+ },
+ {
+  "name": "NEUROFUNK",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   9,
+   0,
+   0
+  ],
+  "hi": [
+   19,
+   0,
+   0
+  ],
+  "def": [
+   14,
+   0,
+   0
+  ],
+  "expr": "t*((t&4096?t%65536<59392?7:t&7:16)+(1&t>>a))>>(3& -t>>(t&2048?2:10))|t>>(t&16384?t&4096?10:3:2)",
+  "orig": "t*((t&4096?t%65536<59392?7:t&7:16)+(1&t>>14))>>(3&-t>>(t&2048?2:10))|t>>(t&16384?t&4096?10:3:2)",
+  "author": "SthephanShi",
+  "url": "https://www.reddit.com/r/bytebeat/comments/s0laz2/neurofunk/"
+ },
+ {
+  "name": "STIMMER",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   8,
+   6,
+   4
+  ],
+  "hi": [
+   18,
+   16,
+   14
+  ],
+  "def": [
+   13,
+   11,
+   9
+  ],
+  "expr": "t*(4|t>>a&3)>>(~t>>b&1)&128|t*(t>>b&t>>a)*(~t>>c&3)&127",
+  "orig": "t*(4|t>>13&3)>>(~t>>11&1)&128|t*(t>>11&t>>13)*(~t>>9&3)&127",
+  "author": "stimmer",
+  "url": "https://forum.arduino.cc/t/one-line-algorithmic-music/73409"
+ },
+ {
+  "name": "TANGENT",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   4,
+   6,
+   5
+  ],
+  "hi": [
+   14,
+   16,
+   15
+  ],
+  "def": [
+   9,
+   11,
+   10
+  ],
+  "expr": "t*(t>>a&10|t>>b&24^t>>c&15&t>>15)",
+  "orig": "t*(t>>9&10|t>>11&24^t>>10&15&t>>15)",
+  "author": "tangent128",
+  "url": "http://countercomplex.blogspot.com/2011/10/algorithmic-symphonies-from-one-line-of.html?showComment=1317761042403#c4044676811126652266"
+ },
+ {
+  "name": "TEJEEZ SHIFT",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   3,
+   11
+  ],
+  "hi": [
+   10,
+   13,
+   21
+  ],
+  "def": [
+   5,
+   8,
+   16
+  ],
+  "expr": "t*(t>>a|t>>b)>>(t>>c)",
+  "orig": "t*(t>>5|t>>8)>>(t>>16)",
+  "author": "tejeez",
+  "url": "https://youtu.be/GtQdIYUtAHg?t=45"
+ },
+ {
+  "name": "NOISY BEATS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   8,
+   7,
+   3
+  ],
+  "hi": [
+   18,
+   17,
+   13
+  ],
+  "def": [
+   13,
+   12,
+   8
+  ],
+  "expr": "((-t&4095)*(255&t*(t&t>>a))>>b)+(127&t*(234&t>>c&t>>3)>>(3&t>>14))",
+  "orig": "((-t&4095)*(255&t*(t&t>>13))>>12)+(127&t*(234&t>>8&t>>3)>>(3&t>>14))",
+  "author": "tejeez",
+  "url": "https://youtu.be/GtQdIYUtAHg?t=175"
+ },
+ {
+  "name": "REPEAT BASS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   1,
+   3,
+   1
+  ],
+  "hi": [
+   11,
+   13,
+   8
+  ],
+  "def": [
+   6,
+   8,
+   2
+  ],
+  "expr": "(c*t&255)*(-t>>a&255)>>b",
+  "orig": "(2*t&255)*(-t>>6&255)>>8",
+  "author": "tonic",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=5#c388569"
+ },
+ {
+  "name": "VISY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   10,
+   14
+  ],
+  "hi": [
+   13,
+   20,
+   24
+  ],
+  "def": [
+   8,
+   15,
+   19
+  ],
+  "expr": "t*(t>>a*(t>>b|t>>a)&(20|5*(t>>c)>>t|t>>3))",
+  "orig": "t*(t>>8*(t>>15|t>>8)&(20|5*(t>>19)>>t|t>>3))",
+  "author": "visy",
+  "url": "https://youtu.be/GtQdIYUtAHg?t=160"
+ },
+ {
+  "name": "NOT KOSHER",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   1,
+   11,
+   6
+  ],
+  "hi": [
+   11,
+   21,
+   16
+  ],
+  "def": [
+   6,
+   16,
+   11
+  ],
+  "expr": "10*(t>>a|t|t>>(t>>b))+(7&t>>c)",
+  "orig": "10*(t>>6|t|t>>(t>>16))+(7&t>>11)",
+  "author": "viznut",
+  "url": "https://www.pouet.net/topic.php?which=8357&page=4#c388477"
+ },
+ {
+  "name": "XPANSIVE VARJO",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   2,
+   1,
+   8
+  ],
+  "hi": [
+   12,
+   11,
+   18
+  ],
+  "def": [
+   7,
+   6,
+   13
+  ],
+  "expr": "(t>>a|t|t>>b)*10+4*(t&t>>c|t>>b)",
+  "orig": "(t>>7|t|t>>6)*10+4*(t&t>>13|t>>6)",
+  "author": "viznut",
+  "url": "https://www.pouet.net/topic.php?which=8357&page=4#c388488"
+ },
+ {
+  "name": "VIZNUT MELODY",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   9,
+   3
+  ],
+  "hi": [
+   15,
+   19,
+   13
+  ],
+  "def": [
+   10,
+   14,
+   8
+  ],
+  "expr": "t*(3+(1^t>>a&5))*(5+(3&t>>b))>>(t>>c&3)",
+  "orig": "t*(3+(1^t>>10&5))*(5+(3&t>>14))>>(t>>8&3)",
+  "author": "viznut",
+  "url": "http://www.pouet.net/topic.php?which=8357&page=9#c388930"
+ },
+ {
+  "name": "WIRETAP ONE",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   10,
+   11
+  ],
+  "hi": [
+   15,
+   20,
+   21
+  ],
+  "def": [
+   10,
+   15,
+   16
+  ],
+  "expr": "t*(1+(t>>a)*(43+2*(t>>b-(t>>c)%13)%8)%8)*(1+(t>>14)%4)",
+  "orig": "t*(1+(t>>10)*(43+2*(t>>15-(t>>16)%13)%8)%8)*(1+(t>>14)%4)",
+  "author": "wiretapped",
+  "url": "https://www.noisebridge.net/wiki/Bytebeat"
+ },
+ {
+  "name": "WIRETAP TWO",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   7,
+   11,
+   5
+  ],
+  "hi": [
+   17,
+   21,
+   15
+  ],
+  "def": [
+   12,
+   16,
+   10
+  ],
+  "expr": "(t>>(t>>a)%4)+t*(1+(1+(t>>b)%6)*(t>>c)*(t>>11)%8)^t>>13^t>>6",
+  "orig": "(t>>(t>>12)%4)+t*(1+(1+(t>>16)%6)*(t>>10)*(t>>11)%8)^t>>13^t>>6",
+  "author": "wiretapped",
+  "url": "https://www.noisebridge.net/wiki/Bytebeat"
+ },
+ {
+  "name": "3-4 BUILDUP",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   5,
+   0
+  ],
+  "hi": [
+   9,
+   15,
+   0
+  ],
+  "def": [
+   4,
+   10,
+   0
+  ],
+  "expr": "t&598?t>>a:t>>b",
+  "orig": "t&598?t>>4:t>>10",
+  "author": "yumeji",
+  "url": "https://www.pouet.net/topic.php?which=8357&page=6#c388717"
+ },
+ {
+  "name": "DOUBLE BASSLINE",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   5,
+   9
+  ],
+  "hi": [
+   7,
+   15,
+   19
+  ],
+  "def": [
+   2,
+   10,
+   14
+  ],
+  "expr": "((-t>>a&255)*((127&t*(7&t>>b))<(245&t*(2+(5&t>>c))))%256+(-t>>a&255)*(2+(42&2*t*(7&t>>b))<(24&t*((3&t>>c)+2)))%256)/2",
+  "orig": "((-t>>2&255)*((127&t*(7&t>>10))<(245&t*(2+(5&t>>14))))%256+(-t>>2&255)*(2+(42&2*t*(7&t>>10))<(24&t*((3&t>>14)+2)))%256)/2",
+  "author": "Zackx",
+  "url": "https://dollchan.net/btb/res/204.html#450"
+ },
+ {
+  "name": "HAPPINESS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   5,
+   0,
+   2
+  ],
+  "hi": [
+   15,
+   7,
+   12
+  ],
+  "def": [
+   10,
+   2,
+   7
+  ],
+  "expr": "(t*(2&t>>a|(t>>a&18)-8)&128)*(-t>>b&255)>>c",
+  "orig": "(t*(2&t>>10|(t>>10&18)-8)&128)*(-t>>2&255)>>7",
+  "author": "Zackx",
+  "url": "https://dollchan.net/btb/res/204.html#923"
+ },
+ {
+  "name": "80S GAME NOISE",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   3,
+   5,
+   0
+  ],
+  "hi": [
+   13,
+   15,
+   7
+  ],
+  "def": [
+   8,
+   10,
+   2
+  ],
+  "expr": "(t*(3& -t>>a|(t>>b&9)+4*(6&t>>b)+4)&128)*(-t>>c&255)>>7",
+  "orig": "(t*(3&-t>>8|(t>>10&9)+4*(6&t>>10)+4)&128)*(-t>>2&255)>>7",
+  "author": "Zackx",
+  "url": "https://dollchan.net/btb/res/204.html#923"
+ },
+ {
+  "name": "C COMPAT II",
+  "bank": "COMMUNITY",
+  "rate": 32000,
+  "lo": [
+   5,
+   1,
+   3
+  ],
+  "hi": [
+   15,
+   11,
+   13
+  ],
+  "def": [
+   10,
+   6,
+   8
+  ],
+  "expr": "t*(15&t>>a)|t>>b^t>>c",
+  "orig": "t*(15&t>>10)|t>>6^t>>8",
+  "author": "Zackx",
+  "url": "https://dollchan.net/btb/res/204.html#1732"
+ },
+ {
+  "name": "ECHO ZACKX",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   5,
+   0
+  ],
+  "hi": [
+   7,
+   15,
+   0
+  ],
+  "def": [
+   2,
+   10,
+   0
+  ],
+  "expr": "t>>a&t<<(7& ~t>>b)",
+  "orig": "t>>2&t<<(7&~t>>10)",
+  "author": "Zackx",
+  "url": "https://dollchan.net/btb/res/204.html#2187"
+ },
+ {
+  "name": "MICRO B",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   4
+  ],
+  "hi": [
+   8,
+   9,
+   14
+  ],
+  "def": [
+   3,
+   4,
+   9
+  ],
+  "expr": "64*(t>>a|t>>b|t>>c)+(t>>11&t<<2)^2*(t>>16|t|t>>7)+32*(t>>t&32)",
+  "orig": "64*(t>>3|t>>4|t>>9)+(t>>11&t<<2)^2*(t>>16|t|t>>7)+32*(t>>t&32)",
+  "author": "\u00b5B",
+  "url": "https://chipmusic.org/%C2%B5b/music/one-liner/"
+ },
+ {
+  "name": "KICKING VOCALS",
+  "bank": "COMMUNITY",
+  "rate": 8000,
+  "lo": [
+   0,
+   0,
+   11
+  ],
+  "hi": [
+   10,
+   9,
+   21
+  ],
+  "def": [
+   5,
+   4,
+   16
+  ],
+  "expr": "t>>a|t>>b|(t%42*(t>>b)|357052691-(t>>b))/(t>>c)^(t|t>>b)",
+  "orig": "t>>5|t>>4|(t%42*(t>>4)|357052691-(t>>4))/(t>>16)^(t|t>>4)",
+  "author": "Tundrah",
+  "url": "https://www.pouet.net/topic.php?which=8357&page=12#c389107"
+ }
+]
